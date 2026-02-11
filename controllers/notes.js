@@ -1,6 +1,14 @@
 const router = require('express').Router()
 const { Note } = require('../models')
 
+const noteFinder = async (req, res, next) => {
+  req.note = await Note.findByPk(req.params.id)
+  if (!req.note) {
+    return res.status(404).end()
+  }
+  next()
+}
+
 router.get('/', async (req, res) => {
   const notes = await Note.findAll()
   res.json(notes)
@@ -15,24 +23,19 @@ router.post('/', async (req, res) => {
   }
 })
 
-router.get('/:id', async (req, res) => {
-  const note = await Note.findByPk(req.params.id)
-  if (note) {
-    res.json(note)
-  } else {
-    res.status(404).end()
-  }
+router.get('/:id', noteFinder, async (req, res) => {
+  res.json(req.note)
 })
 
-router.put('/:id', async (req, res) => {
-  const note = await Note.findByPk(req.params.id)
-  if (note) {
-    note.important = req.body.important
-    await note.save()
-    res.json(note)
-  } else {
-    res.status(404).end()
-  }
+router.put('/:id', noteFinder, async (req, res) => {
+  req.note.important = req.body.important
+  await req.note.save()
+  res.json(req.note)
+})
+
+router.delete('/:id', noteFinder, async (req, res) => {
+  await req.note.destroy()
+  res.status(204).end()
 })
 
 module.exports = router
