@@ -19,7 +19,7 @@ Note.init({
   },
   date: {
     type: DataTypes.DATE
-  }
+  },
 }, {
   sequelize,
   underscored: true,
