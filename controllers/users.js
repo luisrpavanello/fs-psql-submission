@@ -24,8 +24,20 @@ router.get('/', async (req, res) => {
     include: [
       {
         model: Note,
-        attributes: { exclude: ['userId'] }
+        attributes: { exclude: ['userId'] } 
       },
+      {
+        model: Note,
+        as: 'marked_notes',
+        attributes: { exclude: ['userId']},
+        through: {
+          attributes: []
+        },
+        include: {
+          model: User,
+          attributes: ['name']
+        }
+      },      
       {
         model: Team,
         attributes: ['name', 'id'],
