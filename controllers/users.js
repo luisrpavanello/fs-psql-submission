@@ -1,6 +1,6 @@
 const router = require('express').Router()
 
-const { User, Note, Team } = require('../models')
+const { User, Note, Team, Blog } = require('../models')
 const { tokenExtractor, isAdmin } = require('../util/middleware')
 
 router.put('/:username', tokenExtractor, isAdmin, async (req, res) => {
@@ -44,6 +44,9 @@ router.get('/', async (req, res) => {
         through: {
           attributes: []
         }
+      },
+      {
+        model: Blog
       }
     ]
   })
@@ -60,7 +63,24 @@ router.post('/', async (req, res) => {
 })
 
 router.get('/:id', async (req, res) => {
-  const user = await User.findByPk(req.params.id)
+  const through = {
+    attributes: ['id', 'read']
+  }
+
+  if (req.query.read) {
+    through.where = {
+      read: req.query.read === 'true'
+    }
+  }
+
+  const user = await User.findByPk(req.params.id, {
+    include: {
+      model: Blog,
+      as: 'readings',
+      through
+    }
+  })
+
   if (user) {
     res.json(user)
   } else {

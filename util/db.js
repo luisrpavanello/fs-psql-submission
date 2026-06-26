@@ -4,7 +4,7 @@ const { Umzug, SequelizeStorage } = require('umzug')
 const { DATABASE_URL } = require('./config')
 
 const sequelize = new Sequelize(DATABASE_URL, {
-  dialectOptions: {
+  dialectOptions: DATABASE_URL && DATABASE_URL.includes('sslmode=disable') ? {} : {
     ssl: {
       require: true,
       rejectUnauthorized: false

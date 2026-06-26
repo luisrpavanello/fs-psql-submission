@@ -2,7 +2,8 @@
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "migration:down": "node util/rollback.js"
+    "migration:down": "node util/rollback.js",
+    "test": "TESTING=true node --test --test-concurrency=1"
   },
   "dependencies": {
     "dotenv": "^17.2.4",
@@ -13,6 +14,8 @@
     "umzug": "^3.8.2"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "axios": "^1.18.1",
+    "nodemon": "^3.1.11",
+    "wait-on": "^9.0.10"
   }
 }
