@@ -15,6 +15,10 @@ const readingListsRouter = require('./controllers/readinglists')
 
 app.use(express.json())
 
+app.get('/', (req, res) => {
+  res.send('ok')
+})
+
 app.use('/api/notes', notesRouter)
 app.use('/api/users', usersRouter)
 app.use('/api/login', loginRouter)
